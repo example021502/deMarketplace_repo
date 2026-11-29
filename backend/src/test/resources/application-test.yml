@@ -1,0 +1,19 @@
+server:
+  ssl:
+    enabled: false
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+demarket:
+  security:
+    require-https: false
+  otp:
+    log-codes: true
+  rate-limit:
+    enabled: false
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret
+  storage:
+    local-dir: ./target/test-uploads
+    private-dir: ./target/test-uploads-private

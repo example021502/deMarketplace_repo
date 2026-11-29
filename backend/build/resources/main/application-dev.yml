@@ -1,0 +1,11 @@
+# Local development profile:  SPRING_PROFILES_ACTIVE=dev
+# Still served over HTTPS using the self-signed keystore created by scripts/generate-dev-cert.ps1 (or .sh).
+demarket:
+  otp:
+    log-codes: true          # verification / reset codes are printed to the console instead of SMS/e-mail
+  rate-limit:
+    auth-per-minute: 100
+
+logging:
+  level:
+    com.demarket: DEBUG

@@ -1,0 +1,14 @@
+target/
+.env
+certs/
+uploads/
+uploads-private/
+*.p12
+*.jks
+*.pem
+*.key
+firebase-*.json
+.idea/
+*.iml
+.vscode/
+.DS_Store

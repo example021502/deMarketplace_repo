@@ -1,0 +1,41 @@
+# Local stack: PostgreSQL + API.  Usage:  cp .env.example .env  (fill it in)  &&  docker compose up --build
+# Passwords come from .env - nothing secret is stored in this file.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: demarket
+      POSTGRES_USER: ${DB_USERNAME:-demarket}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"          # bound to localhost only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-demarket} -d demarket"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/demarket
+      SSL_KEYSTORE: file:/certs/dev-keystore.p12
+    volumes:
+      - ./certs:/certs:ro
+      - uploads:/app/uploads
+      - uploads-private:/app/uploads-private
+    ports:
+      - "8443:8443"
+
+volumes:
+  pgdata:
+  uploads:
+  uploads-private:

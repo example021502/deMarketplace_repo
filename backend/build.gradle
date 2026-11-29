@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.5' // Match your libs.versions.toml Spring Boot version
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    implementation libs.org.springframework.boot.spring.boot.starter.web
+    implementation libs.org.springframework.boot.spring.boot.starter.security
+    implementation libs.org.springframework.boot.spring.boot.starter.data.jpa
+    implementation libs.org.springframework.boot.spring.boot.starter.validation
+    implementation libs.org.springframework.boot.spring.boot.starter.actuator
+    implementation libs.org.springframework.boot.spring.boot.starter.websocket
+    implementation libs.org.springframework.boot.spring.boot.starter.mail
+    implementation libs.org.springframework.boot.spring.boot.starter.cache
+    implementation libs.org.flywaydb.flyway.core
+    implementation libs.org.flywaydb.flyway.database.postgresql
+    implementation libs.io.jsonwebtoken.jjwt.api
+    implementation libs.org.springdoc.springdoc.openapi.starter.webmvc.ui
+    implementation libs.software.amazon.awssdk.s3
+    implementation libs.com.google.firebase.firebase.admin
+
+    compileOnly libs.org.projectlombok.lombok
+    annotationProcessor libs.org.projectlombok.lombok
+
+    runtimeOnly libs.org.postgresql.postgresql
+    runtimeOnly libs.io.jsonwebtoken.jjwt.impl
+    runtimeOnly libs.io.jsonwebtoken.jjwt.jackson
+
+    testImplementation libs.org.springframework.boot.spring.boot.starter.test
+    testImplementation libs.org.springframework.security.spring.security.test
+    testImplementation libs.io.zonky.test.embedded.postgres
+}
+
+group = 'com.demarket'
+version = '1.0.0'
+description = 'deMarket Backend'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21 // Use VERSION_17 if your project targets Java 17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
